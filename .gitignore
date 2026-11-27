@@ -1,0 +1,31 @@
+# ROS build products
+**/build/
+**/devel/
+**/install/
+**/log/
+
+# Large maps, bags and archives
+*.pcd
+*.bag
+*.db3
+*.zip
+*.tar
+*.tar.gz
+
+# Repeated runtime trajectory logs; keep one sample only
+04_A星与DWA自主导航/catkin_ws/src/g1_nav/path/*.csv
+!04_A星与DWA自主导航/catkin_ws/src/g1_nav/path/path_20261018_154632.csv
+
+# Python and local environments
+**/.venv/
+**/__pycache__/
+*.py[cod]
+
+# IDE and local settings
+**/.vscode/
+**/.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db

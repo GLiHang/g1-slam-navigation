@@ -1,0 +1,79 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Tool Properties
+    Name: Tool Properties
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+    Frame Rate: 20
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 30
+    - Class: rviz/Map
+      Name: Map
+      Enabled: true
+      Topic: /map
+      Alpha: 0.7
+    - Class: rviz/RobotModel
+      Name: G1
+      Enabled: true
+      Robot Description: robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz/Odometry
+      Name: Localization
+      Enabled: true
+      Topic: /odometry/map
+      Keep: 1
+    - Class: rviz/Path
+      Name: AStar Path
+      Enabled: true
+      Topic: /astar_path
+      Color: 0; 255; 0
+      Line Style: Lines
+      Line Width: 0.04
+    - Class: rviz/PointCloud2
+      Name: Aligned Lidar
+      Enabled: true
+      Topic: /aligned
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: AxisColor
+      Axis: Z
+    - Class: rviz/Marker
+      Name: DWA Paths
+      Enabled: true
+      Marker Topic: /dwa_paths
+      Queue Size: 100
+    - Class: rviz/MarkerArray
+      Name: Detected Obstacles
+      Enabled: true
+      Marker Topic: /detected_obstacles
+      Queue Size: 100
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/SetInitialPose
+      Topic: /initialpose
+    - Class: rviz/SetGoal
+      Topic: /move_base_simple/goal
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 16
+      Focal Point:
+        X: 2
+        Y: 2
+        Z: 0
+      Pitch: 1.2
+      Yaw: 0.7
+Window Geometry:
+  Width: 1200
+  Height: 800

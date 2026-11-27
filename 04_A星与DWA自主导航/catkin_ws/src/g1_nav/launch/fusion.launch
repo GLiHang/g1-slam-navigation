@@ -1,0 +1,24 @@
+<launch>
+  <!-- These two workspaces are distributed as siblings. RViz must see model packages. -->
+  <env name="ROS_PACKAGE_PATH" value="$(find g1_nav)/../../../robocup_g1/src:$(optenv ROS_PACKAGE_PATH)"/>
+  <arg name="rviz" default="true"/>
+  <!-- plan: show A* paths; astar: follow paths; dwa: follow paths with local avoidance. -->
+  <arg name="mode" default="dwa"/>
+  <arg name="control_mode" value="$(eval {'plan': 'dwa', 'astar': 'astar', 'dwa': 'dwa'}[arg('mode')])"/>
+  <arg name="map_yaml" default="$(find g1_nav)/map/map.yaml"/>
+  <arg name="map_pcd" default="$(find g1_nav)/map/map.pcd"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_link_to_pelvis" args="0 0 -0.42 0 0 0 base_link pelvis"/>
+  <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_yaml)"/>
+  <node name="locate_node" pkg="mid360_locate" type="locate_node" output="screen">
+    <param name="map_file_path" value="$(arg map_pcd)"/>
+    <param name="points_type" value="3"/>
+    <param name="map_roll" value="0"/><param name="map_pitch" value="0"/><param name="map_yaw" value="0"/>
+  </node>
+  <node name="astar_planner" pkg="g1_nav" type="astar_planner.py" output="screen">
+    <param name="robot_radius" value="0.3"/><param name="inflation_radius" value="0.5"/>
+  </node>
+  <node if="$(eval arg('mode') == 'dwa')" name="g1_local_planner" pkg="g1_nav" type="g1_local_planner.py" output="screen">
+    <rosparam command="load" file="$(find g1_nav)/config/dwa_params.yaml"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="fusion_rviz" args="-d $(find g1_nav)/rviz/course.rviz" output="screen"/>
+</launch>
